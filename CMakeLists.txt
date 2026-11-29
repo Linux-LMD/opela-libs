@@ -2,3 +2,4 @@
 add_subdirectory(opela/style)
 add_subdirectory(opela/ui)
 add_subdirectory(opela/config)
+add_subdirectory(opela/agents)
