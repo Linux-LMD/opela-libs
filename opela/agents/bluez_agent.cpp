@@ -1,7 +1,3 @@
-//
-// Created by Yohann on 30/11/2026.
-//
-
 #include "bluez_agent.hpp"
 
 #include <QtDBus/QDBusConnectionInterface>

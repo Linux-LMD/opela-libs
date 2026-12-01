@@ -1,7 +1,3 @@
-//
-// Created by Yohann on 30/11/2026.
-//
-
 #ifndef OPELA_BLUETOOTH_HPP
 #define OPELA_BLUETOOTH_HPP
 #include <QString>
@@ -28,6 +24,8 @@ enum class Level : quint8 {
 };
 
 class bluetooth {
+
+  
   [[nodiscard]] std::optional<QString> addressIn(QStringView text);
 
   [[nodiscard]] quint8 getCapacity(QStringView& uid);

@@ -4,6 +4,8 @@ if(NOT TARGET Qt6::Quick)
   return()
 endif()
 
+set_source_files_properties(qml/IconPaths.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
 qt_add_library(opela_ui STATIC)
 qt_add_qml_module(opela_ui
   URI Opela.Ui
@@ -12,6 +14,7 @@ qt_add_qml_module(opela_ui
     qml/AppWindow.qml
     qml/ChoiceGroup.qml
     qml/EmptyState.qml
+    qml/IconPaths.qml
     qml/Sidebar.qml
     qml/SidebarLayout.qml
     qml/TextButton.qml)

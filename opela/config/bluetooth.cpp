@@ -1,7 +1,3 @@
-//
-// Created by Yohann on 30/11/2026.
-//
-
 #include "bluetooth.hpp"
 
 #include <QDir>
@@ -68,4 +64,5 @@ std::optional<QString> hidUniq(const QDir& supply) {
   return std::nullopt;
 }
 }  // namespace
+[[nodiscard]] std::optional<Level> bluetooth::parseLevel(QStringView text) { return {}; }
 }  // namespace power

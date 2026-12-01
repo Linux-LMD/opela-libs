@@ -1,7 +1,3 @@
-//
-// Created by Yohann on 30/11/2026.
-//
-
 #ifndef OPELA_BLUEZ_AGENT_HPP
 #define OPELA_BLUEZ_AGENT_HPP
 #include <QList>

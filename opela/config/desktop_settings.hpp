@@ -2,6 +2,7 @@
 
 #include <QFileSystemWatcher>
 #include <QObject>
+#include <QStringList>
 #include <QString>
 #include <QVariant>
 #include <QtQml/qqmlregistration.h>
@@ -15,6 +16,12 @@ class DesktopSettings : public QObject {
   Q_OBJECT
   QML_ELEMENT
   QML_SINGLETON
+
+ public:
+  // Bord de l'écran où se place la barre des tâches (« bottom » dans le fichier, par défaut).
+  enum PanelEdge { BOTTOM, LEFT, RIGHT, TOP };
+  Q_ENUM(PanelEdge)
+
   Q_PROPERTY(QString wallpaper READ wallpaper WRITE setWallpaper NOTIFY changed)
   Q_PROPERTY(bool clockSeconds READ clockSeconds WRITE setClockSeconds NOTIFY changed)
   Q_PROPERTY(QString keyboardLayout READ keyboardLayout WRITE setKeyboardLayout NOTIFY changed)
@@ -26,6 +33,8 @@ class DesktopSettings : public QObject {
   Q_PROPERTY(QString accent READ accent WRITE setAccent NOTIFY changed)
   Q_PROPERTY(QString taskbarAlignment READ taskbarAlignment WRITE setTaskbarAlignment NOTIFY changed)
   Q_PROPERTY(bool floatingPanel READ floatingPanel WRITE setFloatingPanel NOTIFY changed)
+  Q_PROPERTY(PanelEdge panelEdge READ panelEdge WRITE setPanelEdge NOTIFY changed)
+  Q_PROPERTY(QStringList iconPositions READ iconPositions WRITE setIconPositions NOTIFY changed)
   Q_PROPERTY(int cornerRadius READ cornerRadius WRITE setCornerRadius NOTIFY changed)
   Q_PROPERTY(QString textSize READ textSize WRITE setTextSize NOTIFY changed)
 
@@ -68,6 +77,16 @@ class DesktopSettings : public QObject {
   // « small », « normal » (défaut), « large » ou « xlarge ».
   [[nodiscard]] QString textSize() const;
   void setTextSize(const QString& size);
+
+  // Bord de la barre ; en cas de valeur inconnue dans le fichier, le bas.
+  [[nodiscard]] PanelEdge panelEdge() const;
+  void setPanelEdge(PanelEdge edge);
+
+  // Cases des icônes du bureau, une entrée « clé colonne ligne » par icône (cases comptées depuis le
+  // coin haut gauche de la grille). Une clé inconnue est ignorée ; une icône absente est placée par
+  // le shell à la première case libre.
+  [[nodiscard]] QStringList iconPositions() const;
+  void setIconPositions(const QStringList& positions);
 
  signals:
   void changed();  // au moins un réglage a changé

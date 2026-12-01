@@ -20,6 +20,8 @@ const QString kThemeMode = QStringLiteral("appearance/theme");
 const QString kAccent = QStringLiteral("appearance/accent");
 const QString kTaskbarAlignment = QStringLiteral("panel/alignment");
 const QString kFloatingPanel = QStringLiteral("panel/floating");
+const QString kPanelEdge = QStringLiteral("panel/edge");
+const QString kIconPositions = QStringLiteral("desktop/iconPositions");
 const QString kCornerRadius = QStringLiteral("appearance/cornerRadius");
 const QString kTextSize = QStringLiteral("appearance/textSize");
 constexpr int kMaxCornerRadius = 20;
@@ -68,7 +70,9 @@ QString DesktopSettings::themeMode() const {
 }
 void DesktopSettings::setThemeMode(const QString& mode) { store(kThemeMode, mode); }
 
-QString DesktopSettings::accent() const { return value(kAccent, QStringLiteral("blue")).toString(); }
+QString DesktopSettings::accent() const {
+  return value(kAccent, QStringLiteral("blue")).toString();
+}
 void DesktopSettings::setAccent(const QString& id) { store(kAccent, id); }
 
 QString DesktopSettings::taskbarAlignment() const {
@@ -127,6 +131,44 @@ void DesktopSettings::store(const QString& key, const QVariant& value) {
     }
   }
   reload();
+}
+
+DesktopSettings::PanelEdge DesktopSettings::panelEdge() const {
+  const QString edge = value(kPanelEdge, QStringLiteral("bottom")).toString();
+  if (edge == QStringLiteral("top")) {
+    return TOP;
+  }
+  if (edge == QStringLiteral("left")) {
+    return LEFT;
+  }
+  if (edge == QStringLiteral("right")) {
+    return RIGHT;
+  }
+  return BOTTOM;
+}
+void DesktopSettings::setPanelEdge(const PanelEdge edge) {
+  switch (edge) {
+    case TOP:
+      store(kPanelEdge, QStringLiteral("top"));
+      break;
+    case LEFT:
+      store(kPanelEdge, QStringLiteral("left"));
+      break;
+    case RIGHT:
+      store(kPanelEdge, QStringLiteral("right"));
+      break;
+    case BOTTOM:
+      store(kPanelEdge, QStringLiteral("bottom"));
+      break;
+  }
+}
+
+// Un fichier INI relit une liste d'un seul élément comme une chaîne : toStringList() couvre les deux.
+QStringList DesktopSettings::iconPositions() const {
+  return value(kIconPositions, QStringList{}).toStringList();
+}
+void DesktopSettings::setIconPositions(const QStringList& positions) {
+  store(kIconPositions, positions);
 }
 
 }  // namespace opela::config
