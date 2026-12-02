@@ -1,5 +1,4 @@
-//! Batteries des périphériques Bluetooth vues par le noyau (`/sys/class/power_supply`) : port de
-//! `libs/opela/config/bluetooth`. Utile pour les périphériques HID dont BlueZ ne publie pas
+//! Batteries des périphériques Bluetooth vues par le noyau (`/sys/class/power_supply`). Utile pour les périphériques HID dont BlueZ ne publie pas
 //! `org.bluez.Battery1` : le noyau les expose avec l'adresse Bluetooth dans `HID_UNIQ`.
 
 use std::fs;

@@ -1,5 +1,4 @@
-//! Réseau : client D-Bus de NetworkManager et logique du contrôleur, sans interface graphique
-//! (port de `libs/opela/network` et de `apps/settings/src/network_controller` C++).
+//! Réseau : client D-Bus de NetworkManager et logique du contrôleur, sans interface graphique.
 //!
 //! ```ignore
 //! let client = NetworkClient::start(|state: Snapshot| {

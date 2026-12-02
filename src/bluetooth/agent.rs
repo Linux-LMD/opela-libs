@@ -1,5 +1,5 @@
-//! Cœur de l'agent d'appairage `org.bluez.Agent1`, sans D-Bus : port de la partie « demande en
-//! attente » de `BluezAgent`.
+//! Cœur de l'agent d'appairage `org.bluez.Agent1`, sans D-Bus : demandes en attente de réponse et
+//! enregistrement.
 //!
 //! BlueZ appelle l'agent et attend la réponse : chaque demande ouvre un canal que l'interface
 //! D-Bus ([`crate::bluetooth::dbus`]) attend, et que l'utilisateur ferme avec [`AgentCore::confirm`],

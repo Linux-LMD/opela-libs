@@ -1,5 +1,5 @@
 //! Écran principal tel que le publie le compositeur dans `<XDG_RUNTIME_DIR>/opela/outputs.ini`
-//! (port de `display_info` C++). Le fichier est remplacé de façon atomique à chaque changement
+//! Le fichier est remplacé de façon atomique à chaque changement
 //! d'écran : [`Watcher`] compare sa date de modification. Un fichier absent donne un écran vide.
 
 use std::{

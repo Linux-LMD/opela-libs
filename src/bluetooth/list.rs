@@ -1,5 +1,4 @@
-//! Liste clé → valeur à mises à jour incrémentales (port de `KeyedListModel` et de
-//! `BluetoothDeviceModel`) : [`KeyedList::update`] ne renvoie que les différences, pour que
+//! Liste clé → valeur à mises à jour incrémentales : [`KeyedList::update`] ne renvoie que les différences, pour que
 //! l'interface conserve ses lignes (et le focus clavier) pendant les actualisations fréquentes.
 
 /// Élément identifié par une clé unique dans sa liste.

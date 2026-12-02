@@ -32,8 +32,8 @@ pub enum Connectivity {
 }
 
 impl Connectivity {
-    /// Nom stable (`full`, `portal`, `limited`, `none`, `unknown`), identique à celui de l'interface
-    /// QML d'origine.
+    /// Nom stable (`full`, `portal`, `limited`, `none`, `unknown`), celui qu'attend
+    /// l'interface.
     #[must_use]
     pub fn as_str(self) -> &'static str {
         match self {

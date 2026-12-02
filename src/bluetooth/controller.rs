@@ -1,4 +1,4 @@
-//! Logique de la page Bluetooth, sans D-Bus ni interface : port de `BluetoothController`.
+//! Logique de la page Bluetooth, sans D-Bus ni interface.
 //!
 //! Le [`Controller`] est une machine à états synchrone. Il reçoit des [`Msg`] (commandes de
 //! l'utilisateur, événements de l'agent, signaux de BlueZ, fin d'opérations), parle à BlueZ par le
@@ -86,7 +86,7 @@ pub enum RequestKind {
 }
 
 impl RequestKind {
-    /// Nom utilisé par l'ancienne interface QML.
+    /// Nom attendu par l'interface Slint (`BluetoothUi.request-kind`).
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Confirm => "confirm",

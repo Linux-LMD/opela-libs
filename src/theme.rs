@@ -1,4 +1,4 @@
-//! Valeurs de thème d'Opela (miroir de `libs/opela/style/qml/Theme.qml`) : accents et fonds d'écran.
+//! Valeurs de thème d'Opela : accents et fonds d'écran.
 //! Les couleurs sont en ARGB 32 bits, prêtes pour `slint::Color::from_argb_encoded`.
 
 use crate::settings::{DesktopSettings, ThemeMode};

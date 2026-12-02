@@ -1,6 +1,5 @@
 //! Bluetooth : client BlueZ, agent d'appairage et logique de la page Bluetooth, sans interface
-//! graphique (port de `libs/opela/agents`, `libs/opela/config/bluetooth` et du contrôleur des
-//! Paramètres).
+//! graphique.
 //!
 //! Utilisation :
 //! ```ignore
