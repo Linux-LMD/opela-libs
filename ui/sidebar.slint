@@ -1,0 +1,59 @@
+import { Theme } from "theme.slint";
+
+// Colonne de navigation : liste de libellés, sélection à la souris ou aux flèches.
+export component Sidebar inherits Rectangle {
+    in property <[string]> model;
+    in-out property <int> current-index: 0;
+
+    // Clic sur une entrée, même déjà courante.
+    callback activated(int);
+
+    preferred-width: 220px;
+    background: Theme.sidebar;
+
+    scope := FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.DownArrow && root.current-index < root.model.length - 1) {
+                root.current-index += 1;
+                root.activated(root.current-index);
+                return accept;
+            }
+            if (event.text == Key.UpArrow && root.current-index > 0) {
+                root.current-index -= 1;
+                root.activated(root.current-index);
+                return accept;
+            }
+            reject
+        }
+
+        for entry[index] in root.model: Rectangle {
+            x: Theme.spacing;
+            y: Theme.spacing + index * 40px;
+            width: root.width - 2 * Theme.spacing;
+            height: 36px;
+            border-radius: Theme.radius - 4px;
+            background: root.current-index == index ? Theme.surface-selected
+                      : touch.has-hover ? Theme.surface-hover : transparent;
+
+            Text {
+                x: Theme.spacing;
+                width: parent.width - 2 * Theme.spacing;
+                height: parent.height;
+                text: entry;
+                color: Theme.text;
+                font-family: Theme.font-family;
+                font-size: Theme.font-size-body;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+
+            touch := TouchArea {
+                clicked => {
+                    root.current-index = index;
+                    scope.focus();
+                    root.activated(index);
+                }
+            }
+        }
+    }
+}

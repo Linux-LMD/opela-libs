@@ -1,0 +1,30 @@
+import { Theme } from "theme.slint";
+
+// Bouton à libellé. « highlighted » marque le choix courant.
+export component TextButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> highlighted: false;
+    in property <bool> enabled: true;
+
+    callback clicked();
+
+    min-width: label.preferred-width + Theme.spacing * 2;
+    height: 32px;
+    border-radius: Theme.radius - 6px;
+    opacity: enabled ? 1.0 : 0.4;
+    background: highlighted ? Theme.surface-selected : touch.has-hover && enabled ? Theme.surface-hover : transparent;
+    border-width: 1px;
+    border-color: highlighted ? Theme.accent : Theme.border;
+
+    label := Text {
+        text: root.text;
+        color: Theme.text;
+        font-family: Theme.font-family;
+        font-size: Theme.font-size-body;
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+}

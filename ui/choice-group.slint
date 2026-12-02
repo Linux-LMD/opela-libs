@@ -1,0 +1,32 @@
+import { Theme } from "theme.slint";
+import { TextButton } from "text-button.slint";
+
+export struct Choice { value: string, label: string }
+
+// Un réglage à choix unique : un titre et un bouton par option { value, label }.
+export component ChoiceGroup inherits VerticalLayout {
+    in property <string> title;
+    in property <[Choice]> options;
+    in property <string> value;
+
+    callback picked(string);
+
+    spacing: Theme.spacing - 4px;
+
+    Text {
+        text: root.title;
+        color: Theme.text-muted;
+        font-family: Theme.font-family;
+        font-size: Theme.font-size-body;
+    }
+
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        for option in root.options: TextButton {
+            text: option.label;
+            highlighted: root.value == option.value;
+            clicked => { root.picked(option.value); }
+        }
+    }
+}

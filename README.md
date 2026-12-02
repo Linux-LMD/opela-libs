@@ -1,11 +1,18 @@
-Bibliothèques partagées, dans `opela/` :
-- `style` : thème et design tokens (module QML `Opela.Style`) ;
-- `ui` : composants QML (module `Opela.Ui`) et démarrage commun des applications (`Opela::App`) ;
-- `config` : réglages du bureau (module `Opela.Config`), enregistrés dans `~/.config/opela/desktop.ini` ;
-- `agents` : agent d'appairage Bluetooth (BlueZ, D-Bus) ;
-- `network` : client D-Bus de NetworkManager.
+# Opela — libs
 
-En-têtes et sources sont côte à côte ; les fichiers QML sont dans `qml/`. L'inclusion se fait depuis
-`libs/` : `#include "opela/<lib>/<fichier>.hpp"`.
+Crate Rust `opela`, partagé par le shell et les applications :
 
-Pour ajouter une lib : créer `opela/<lib>/CMakeLists.txt` et la déclarer dans `CMakeLists.txt`.
+- `src/settings.rs` : réglages du bureau, enregistrés dans `~/.config/opela/desktop.ini` (format INI de
+  `QSettings`, partagé avec le compositeur) : lecture, écriture ciblée et détection des changements ;
+- `src/theme.rs` : accents, fonds d'écran, thème clair/sombre/auto ;
+- `src/launcher.rs` : lancement des applications Opela ;
+- `ui/` : bibliothèque Slint `@opela` (`Theme`, `AppFrame`, `Sidebar`, `SidebarLayout`, `ChoiceGroup`,
+  `EmptyState`, `TextButton`, `IconPaths`). `ui/icon-paths.slint` est généré par
+  `scripts/gen_icon_paths.py` depuis `resources/icons/symbolic/`.
+
+Les applications déclarent la bibliothèque Slint dans leur `build.rs` (voir `src/lib.rs`).
+
+Se construit depuis le workspace Cargo du dépôt principal :
+```
+git clone --recurse-submodules https://github.com/Linux-LMD/opela.git
+```

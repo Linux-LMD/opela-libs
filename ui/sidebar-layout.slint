@@ -1,0 +1,39 @@
+import { Theme } from "theme.slint";
+import { Sidebar } from "sidebar.slint";
+
+// Disposition « navigation à gauche, page à droite ». Les enfants remplissent le corps de la page.
+export component SidebarLayout inherits Rectangle {
+    in property <[string]> sections;
+    in-out property <int> current-index: 0;
+    out property <string> current-section: sections[current-index];
+
+    sidebar := Sidebar {
+        x: 0;
+        y: 0;
+        width: self.preferred-width;
+        height: root.height;
+        model: root.sections;
+        current-index <=> root.current-index;
+    }
+
+    Text {
+        x: sidebar.width + Theme.spacing * 2;
+        y: Theme.spacing * 2;
+        width: root.width - sidebar.width - Theme.spacing * 4;
+        text: root.current-section;
+        color: Theme.text;
+        font-family: Theme.font-family;
+        font-size: Theme.font-size-title;
+        font-weight: 700;
+        overflow: elide;
+    }
+
+    // Corps de la page, sous l'en-tête (20 px de texte + marge).
+    Rectangle {
+        x: sidebar.width + Theme.spacing * 2;
+        y: Theme.spacing * 2 + 32px;
+        width: root.width - sidebar.width - Theme.spacing * 4;
+        height: root.height - self.y - Theme.spacing * 2;
+        @children
+    }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "opela"
+description = "Bibliothèque partagée d'Opela : réglages du bureau, thème, lancement d'applications et composants Slint"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+# Expose le chemin de la bibliothèque Slint aux build.rs des applications (DEP_OPELA_UI).
+links = "opela"
+build = "build.rs"
+
+[dependencies]
+tracing.workspace = true
+slint.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

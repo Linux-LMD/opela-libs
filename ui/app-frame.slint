@@ -1,0 +1,34 @@
+import { Theme } from "theme.slint";
+
+// Cadre de base des applications Opela, à placer dans leur `Window` : fond du thème, Ctrl+Q (et
+// Échap si `quit-on-escape`) demandent la fermeture via `quit-requested`, à relier à la fenêtre :
+//
+//     export component MainWindow inherits Window {
+//         callback quit-requested();
+//         AppFrame { quit-requested => { root.quit-requested(); } /* contenu */ }
+//     }
+//
+// (Slint n'expose pas en Rust les rappels d'une `Window` héritée d'une bibliothèque : d'où ce cadre.)
+export component AppFrame inherits Rectangle {
+    // Échap ferme aussi la fenêtre (lanceur, boîtes de dialogue).
+    in property <bool> quit-on-escape: false;
+
+    callback quit-requested();
+
+    background: Theme.background;
+
+    FocusScope {
+        key-pressed(event) => {
+            if (event.text == "q" && event.modifiers.control) {
+                root.quit-requested();
+                return accept;
+            }
+            if (event.text == Key.Escape && root.quit-on-escape) {
+                root.quit-requested();
+                return accept;
+            }
+            reject
+        }
+        @children
+    }
+}

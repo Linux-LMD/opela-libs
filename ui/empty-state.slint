@@ -1,0 +1,27 @@
+import { Theme } from "theme.slint";
+
+// Message centré pour une vue sans contenu. La largeur est à fixer par le parent.
+export component EmptyState inherits VerticalLayout {
+    in property <string> title;
+    in property <string> description;
+
+    spacing: Theme.spacing;
+
+    Text {
+        text: root.title;
+        color: Theme.text;
+        font-family: Theme.font-family;
+        font-size: Theme.font-size-title;
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+
+    Text {
+        text: root.description;
+        color: Theme.text-muted;
+        font-family: Theme.font-family;
+        font-size: Theme.font-size-body;
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+}
