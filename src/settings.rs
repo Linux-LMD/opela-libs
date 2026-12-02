@@ -318,7 +318,7 @@ fn unquote(value: &str) -> &str {
 }
 
 /// Les listes de `QSettings` sont séparées par des virgules ; un élément seul est une simple chaîne.
-fn split_list(value: &str) -> Vec<String> {
+pub(crate) fn split_list(value: &str) -> Vec<String> {
     unquote(value)
         .split(',')
         .map(|item| unquote(item.trim()).to_owned())
@@ -327,7 +327,7 @@ fn split_list(value: &str) -> Vec<String> {
 }
 
 /// Clés au format « section/clé » ; les clés sans section sont dans « General ».
-fn parse_ini(text: &str) -> HashMap<String, String> {
+pub(crate) fn parse_ini(text: &str) -> HashMap<String, String> {
     let mut values = HashMap::new();
     let mut section = String::new();
     for line in text.lines().map(str::trim) {
