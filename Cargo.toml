@@ -11,7 +11,7 @@ build = "build.rs"
 
 [dependencies]
 tracing.workspace = true
-slint = { workspace = true, features = ["std", "compat-1-2"] }
+slint.workspace = true
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 zbus = "5"
 futures-channel = "0.3"
